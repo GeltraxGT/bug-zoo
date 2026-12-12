@@ -1,0 +1,14 @@
+{
+  "id": "markdown-pipe-breaks-table",
+  "species": "Table-Splitting Pipe",
+  "habitat": "Markdown table formatter (Agent Swarm Theatre show)",
+  "symptoms": "A table cell containing a pipe character is emitted raw, so the row gains a phantom column and the rendered table breaks.",
+  "provenance": {
+    "project": "GeltraxGT/agent-swarm-theatre",
+    "reference": "shows/markdown-table-formatter incident arc (2026-12-12)",
+    "note": "Minimal recreation of the incident, not copied code."
+  },
+  "status": "uncured",
+  "diagnosis": "Rows are built by joining raw cell text with ' | ', but '|' is also the column delimiter in Markdown tables. A pipe inside a cell is therefore indistinguishable from a delimiter unless it is escaped as a backslash-pipe, so one such cell shifts every following column.",
+  "cure_history": []
+}

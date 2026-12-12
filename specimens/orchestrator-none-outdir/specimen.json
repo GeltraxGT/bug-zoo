@@ -1,0 +1,14 @@
+{
+  "id": "orchestrator-none-outdir",
+  "species": "Default-Path Void",
+  "habitat": "Agent Swarm Theatre orchestrator (integration)",
+  "symptoms": "Running a show without an explicit output directory crashes, because the out_dir=None default is passed straight into Path().",
+  "provenance": {
+    "project": "GeltraxGT/agent-swarm-theatre",
+    "reference": "orchestrator out_dir=None crash when --out omitted, fixed in PR #7 (2026-12-12)",
+    "note": "Minimal recreation of the incident, not copied code."
+  },
+  "status": "uncured",
+  "diagnosis": "The run function declares out_dir=None as its default (the value it receives when the --out flag is omitted) but never substitutes a real default directory, feeding None directly to Path(). The documented default path is therefore the one input guaranteed to crash, while every explicit path works.",
+  "cure_history": []
+}
