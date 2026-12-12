@@ -1,0 +1,14 @@
+{
+  "id": "duplicate-short-code",
+  "species": "Colliding Shortcode",
+  "habitat": "URL shortener core (Agent Swarm Theatre show)",
+  "symptoms": "Two different URLs of the same length are issued the same short code, so one silently overwrites the other.",
+  "provenance": {
+    "project": "GeltraxGT/agent-swarm-theatre",
+    "reference": "shows/url-shortener-core incident arc (2026-12-12)",
+    "note": "Minimal recreation of the incident, not copied code."
+  },
+  "status": "uncured",
+  "diagnosis": "The short code is derived from len(url) alone, so the code identifies the length of the URL rather than the URL itself. Any two URLs with the same length therefore collide on one code, and storing the second overwrites the first in the lookup table.",
+  "cure_history": []
+}

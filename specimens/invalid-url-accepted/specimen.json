@@ -1,0 +1,14 @@
+{
+  "id": "invalid-url-accepted",
+  "species": "Open-Gate Shortener",
+  "habitat": "URL shortener core (Agent Swarm Theatre show)",
+  "symptoms": "shorten() accepts any string at all - ftp URLs, bare words, even the empty string - and issues it a code instead of raising ValueError for an invalid URL.",
+  "provenance": {
+    "project": "GeltraxGT/agent-swarm-theatre",
+    "reference": "shows/url-shortener-core incident arc (2026-12-12)",
+    "note": "Minimal recreation of the incident, not copied code."
+  },
+  "status": "uncured",
+  "diagnosis": "shorten() never validates its input: it hashes whatever string it is given and stores it, so invalid URLs are issued codes and only fail later, far from the mistake, when someone tries to follow them. Validation belongs at the boundary where the URL enters the system.",
+  "cure_history": []
+}

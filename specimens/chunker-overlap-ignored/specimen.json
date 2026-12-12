@@ -1,0 +1,14 @@
+{
+  "id": "chunker-overlap-ignored",
+  "species": "Overlap Amnesia",
+  "habitat": "Mini text chunker (Agent Swarm Theatre show)",
+  "symptoms": "chunk_text() accepts an overlap parameter but ignores it, so consecutive chunks share no context.",
+  "provenance": {
+    "project": "GeltraxGT/agent-swarm-theatre",
+    "reference": "shows/mini-text-chunker incident arc (2026-12-12)",
+    "note": "Minimal recreation of the incident, not copied code."
+  },
+  "status": "uncured",
+  "diagnosis": "The signature promises overlapping chunks, but the loop steps by the full chunk size (range(0, len(text), size)) and never subtracts the overlap. The parameter is silently dead, so callers relying on shared context between chunks get none and no error tells them.",
+  "cure_history": []
+}

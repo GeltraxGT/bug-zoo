@@ -1,0 +1,14 @@
+{
+  "id": "resolve-keyerror",
+  "species": "KeyError Ambush",
+  "habitat": "URL shortener core (Agent Swarm Theatre show)",
+  "symptoms": "resolve() raises KeyError for unknown codes instead of returning None.",
+  "provenance": {
+    "project": "GeltraxGT/agent-swarm-theatre",
+    "reference": "shows/url-shortener-core incident arc (2026-12-12)",
+    "note": "Minimal recreation of the incident, not copied code."
+  },
+  "status": "uncured",
+  "diagnosis": "resolve() indexes the lookup dict directly with self._urls[code], so a code that was never issued (or has expired) raises KeyError instead of signalling 'not found' with None. Callers expecting a graceful miss crash on ordinary bad input.",
+  "cure_history": []
+}

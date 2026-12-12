@@ -1,0 +1,14 @@
+{
+  "id": "chunker-mid-word",
+  "species": "Mid-Word Guillotine",
+  "habitat": "Mini text chunker (Agent Swarm Theatre show)",
+  "symptoms": "chunk_text() slices the text every size characters, cutting words in half at chunk boundaries.",
+  "provenance": {
+    "project": "GeltraxGT/agent-swarm-theatre",
+    "reference": "shows/mini-text-chunker incident arc (2026-12-12)",
+    "note": "Minimal recreation of the incident, not copied code."
+  },
+  "status": "uncured",
+  "diagnosis": "The chunker treats the text as a bare character stream and slices text[i:i+size] blindly, with no notion of word boundaries. Whenever a word straddles a multiple of size it is split across two chunks, corrupting both pieces for any downstream consumer.",
+  "cure_history": []
+}
