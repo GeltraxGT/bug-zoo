@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug Zoo — a living museum of real bugs</title>
+<meta name="description" content="Real, reproducible bugs from GeltraxGT projects, preserved as specimens. Cures are verified by tests; fixer agents are programmatic, no LLM.">
+<link rel="stylesheet" href="zoo.css">
+<script src="zoo.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#specimens">Skip to specimens</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">GeltraxGT &middot; Crazy Concepts</p>
+    <h1>Bug Zoo</h1>
+    <p class="subtitle">
+      A living museum of real bugs from GeltraxGT projects. Every specimen is a
+      minimal recreation of a real incident, cited in its provenance, and its
+      test suite fails against the shipped module &mdash; that failure is the
+      reproduction. A cure counts only when the specimen tests pass in a clean
+      copy with no other specimen regressing. The fixer agents are
+      programmatic strategies; no LLM is required or called. Uncured specimens
+      stay labelled uncured.
+    </p>
+
+    <dl class="summary" aria-label="Collection summary">
+      <div class="stat">
+        <dt>Specimens</dt>
+        <dd id="count-total">&mdash;</dd>
+      </div>
+      <div class="stat">
+        <dt><span aria-hidden="true">&#10003;</span> Cured</dt>
+        <dd id="count-cured">&mdash;</dd>
+      </div>
+      <div class="stat">
+        <dt><span aria-hidden="true">&#9675;</span> Uncured</dt>
+        <dd id="count-uncured">&mdash;</dd>
+      </div>
+      <div class="stat">
+        <dt><span aria-hidden="true">&#9998;</span> Cured by hand</dt>
+        <dd id="count-cured-by-hand">&mdash;</dd>
+      </div>
+      <div class="stat">
+        <dt>Reproducing</dt>
+        <dd id="count-reproduces">&mdash;</dd>
+      </div>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="controls" aria-label="Filter specimens">
+    <div class="filter-group" role="group" aria-label="Filter by status">
+      <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+        All <span class="filter-count" data-count-for="all"></span>
+      </button>
+      <button type="button" class="filter-btn" data-filter="cured" aria-pressed="false">
+        <span aria-hidden="true">&#10003;</span> Cured <span class="filter-count" data-count-for="cured"></span>
+      </button>
+      <button type="button" class="filter-btn" data-filter="uncured" aria-pressed="false">
+        <span aria-hidden="true">&#9675;</span> Uncured <span class="filter-count" data-count-for="uncured"></span>
+      </button>
+      <button type="button" class="filter-btn" data-filter="cured-by-hand" aria-pressed="false">
+        <span aria-hidden="true">&#9998;</span> Cured by hand <span class="filter-count" data-count-for="cured-by-hand"></span>
+      </button>
+    </div>
+    <div class="search-box">
+      <label for="search">Search specimens</label>
+      <input id="search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Species, habitat, symptoms, or id&hellip;">
+    </div>
+  </section>
+
+  <p id="results-line" class="results-line" role="status" aria-live="polite">Loading the collection&hellip;</p>
+
+  <main id="specimens" aria-busy="true">
+    <!-- Immediate loading skeleton: replaced by zoo.js once the index loads. -->
+    <div class="state state-loading" role="status">
+      <p class="state-title">Opening the enclosures&hellip;</p>
+      <p class="state-body">Fetching the specimen index.</p>
+      <div class="skeleton-grid" aria-hidden="true">
+        <div class="skeleton-card"><span class="sk sk-badge"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk sk-line"></span></div>
+        <div class="skeleton-card"><span class="sk sk-badge"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk sk-line"></span></div>
+        <div class="skeleton-card"><span class="sk sk-badge"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk sk-line"></span></div>
+      </div>
+    </div>
+    <noscript>
+      <div class="state state-error">
+        <p class="state-title">JavaScript is off</p>
+        <p class="state-body">The zoo loads its specimen index with JavaScript.
+        Enable it, or browse the <code>specimens/</code> directory in the repository instead.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      The shipped <code>module.py</code> of every specimen stays buggy &mdash; the zoo
+      preserves the specimen. A verified cure lives in the recorded run, not in
+      the enclosure. Index data: <code>specimens/index.json</code>, generated and
+      reproduction-checked at generation time.
+    </p>
+  </footer>
+</div>
+</body>
+</html>
