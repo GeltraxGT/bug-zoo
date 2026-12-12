@@ -1,0 +1,39 @@
+{
+  "specimen_id": "invalid-url-accepted",
+  "date": "2026-12-12",
+  "result": "cured",
+  "agent": "url-validation",
+  "strategy": "shorten() accepts any string; guard it to raise ValueError unless the URL starts with http:// or https://.",
+  "summary": "url-validation cured the specimen: shorten() accepts any string; guard it to raise ValueError unless the URL starts with http:// or https://.",
+  "diff": "--- module.py\n+++ module.py (patched)\n@@ -7,6 +7,8 @@\n         self._urls = {}\n \n     def shorten(self, url):\n+        if not isinstance(url, str) or not url.startswith((\"http://\", \"https://\")):\n+            raise ValueError(f\"invalid url: {url!r}\")\n         code = hashlib.sha256(str(url).encode()).hexdigest()[:8]\n         self._urls[code] = url\n         return code\n",
+  "output": "test_bare_word_rejected (test_specimen.TestInvalidUrlAccepted.test_bare_word_rejected) ... ok\ntest_empty_string_rejected (test_specimen.TestInvalidUrlAccepted.test_empty_string_rejected) ... ok\ntest_non_http_scheme_rejected (test_specimen.TestInvalidUrlAccepted.test_non_http_scheme_rejected) ... ok\ntest_valid_http_and_https_accepted (test_specimen.TestInvalidUrlAccepted.test_valid_http_and_https_accepted) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK",
+  "attempts": [
+    {
+      "agent": "identity-hash",
+      "strategy": "Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+      "patched": false,
+      "cured": false,
+      "summary": "identity-hash does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_bare_word_rejected (test_specimen.TestInvalidUrlAccepted.test_bare_word_rejected) ... FAIL\ntest_empty_string_rejected (test_specimen.TestInvalidUrlAccepted.test_empty_string_rejected) ... FAIL\ntest_non_http_scheme_rejected (test_specimen.TestInvalidUrlAccepted.test_non_http_scheme_rejected) ... FAIL\ntest_valid_http_and_https_accepted (test_specimen.TestInvalidUrlAccepted.test_valid_http_and_https_accepted) ... ok\n\n======================================================================\nFAIL: test_bare_word_rejected (test_specimen.TestInvalidUrlAccepted.test_bare_word_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-invalid-url-accepted-apgbh1hc/test_specimen.py\", line 12, in test_bare_word_rejected\n    with self.assertRaisesRegex(ValueError, \"invalid\"):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_empty_string_rejected (test_specimen.TestInvalidUrlAccepted.test_empty_string_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-invalid-url-accepted-apgbh1hc/test_specimen.py\", line 16, in test_empty_string_rejected\n    with self.assertRaisesRegex(ValueError, \"invalid\"):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_non_http_scheme_rejected (test_specimen.TestInvalidUrlAccepted.test_non_http_scheme_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-invalid-url-accepted-apgbh1hc/test_specimen.py\", line 8, in test_non_http_scheme_rejected\n    with self.assertRaisesRegex(ValueError, \"invalid\"):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nFAILED (failures=3)"
+    },
+    {
+      "agent": "missing-key-guard",
+      "strategy": "Lookup returns dict[key], raising KeyError for unknown keys; use dict.get(key) so unknowns resolve to None.",
+      "patched": false,
+      "cured": false,
+      "summary": "missing-key-guard does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_bare_word_rejected (test_specimen.TestInvalidUrlAccepted.test_bare_word_rejected) ... FAIL\ntest_empty_string_rejected (test_specimen.TestInvalidUrlAccepted.test_empty_string_rejected) ... FAIL\ntest_non_http_scheme_rejected (test_specimen.TestInvalidUrlAccepted.test_non_http_scheme_rejected) ... FAIL\ntest_valid_http_and_https_accepted (test_specimen.TestInvalidUrlAccepted.test_valid_http_and_https_accepted) ... ok\n\n======================================================================\nFAIL: test_bare_word_rejected (test_specimen.TestInvalidUrlAccepted.test_bare_word_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-invalid-url-accepted-qdgdd_xx/test_specimen.py\", line 12, in test_bare_word_rejected\n    with self.assertRaisesRegex(ValueError, \"invalid\"):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_empty_string_rejected (test_specimen.TestInvalidUrlAccepted.test_empty_string_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-invalid-url-accepted-qdgdd_xx/test_specimen.py\", line 16, in test_empty_string_rejected\n    with self.assertRaisesRegex(ValueError, \"invalid\"):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_non_http_scheme_rejected (test_specimen.TestInvalidUrlAccepted.test_non_http_scheme_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-invalid-url-accepted-qdgdd_xx/test_specimen.py\", line 8, in test_non_http_scheme_rejected\n    with self.assertRaisesRegex(ValueError, \"invalid\"):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 4 tests in 0.006s\n\nFAILED (failures=3)"
+    },
+    {
+      "agent": "url-validation",
+      "strategy": "shorten() accepts any string; guard it to raise ValueError unless the URL starts with http:// or https://.",
+      "patched": true,
+      "cured": true,
+      "summary": "url-validation cured the specimen: shorten() accepts any string; guard it to raise ValueError unless the URL starts with http:// or https://.",
+      "diff": "--- module.py\n+++ module.py (patched)\n@@ -7,6 +7,8 @@\n         self._urls = {}\n \n     def shorten(self, url):\n+        if not isinstance(url, str) or not url.startswith((\"http://\", \"https://\")):\n+            raise ValueError(f\"invalid url: {url!r}\")\n         code = hashlib.sha256(str(url).encode()).hexdigest()[:8]\n         self._urls[code] = url\n         return code\n",
+      "output": "test_bare_word_rejected (test_specimen.TestInvalidUrlAccepted.test_bare_word_rejected) ... ok\ntest_empty_string_rejected (test_specimen.TestInvalidUrlAccepted.test_empty_string_rejected) ... ok\ntest_non_http_scheme_rejected (test_specimen.TestInvalidUrlAccepted.test_non_http_scheme_rejected) ... ok\ntest_valid_http_and_https_accepted (test_specimen.TestInvalidUrlAccepted.test_valid_http_and_https_accepted) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK"
+    }
+  ]
+}

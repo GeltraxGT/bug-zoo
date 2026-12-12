@@ -8,7 +8,15 @@
     "reference": "shows/url-shortener-core incident arc (2026-12-12)",
     "note": "Minimal recreation of the incident, not copied code."
   },
-  "status": "uncured",
+  "status": "cured",
   "diagnosis": "shorten() never validates its input: it hashes whatever string it is given and stores it, so invalid URLs are issued codes and only fail later, far from the mistake, when someone tries to follow them. Validation belongs at the boundary where the URL enters the system.",
-  "cure_history": []
+  "cure_history": [
+    {
+      "agent": "url-validation",
+      "date": "2026-12-12",
+      "result": "cured",
+      "summary": "url-validation cured the specimen: shorten() accepts any string; guard it to raise ValueError unless the URL starts with http:// or https://.",
+      "run": "runs/invalid-url-accepted-2026-12-12.json"
+    }
+  ]
 }

@@ -10,5 +10,13 @@
   },
   "status": "uncured",
   "diagnosis": "format_table() takes an alignments argument but builds the separator row from header widths alone, stretching dashes to fit each header and never emitting the colon markers Markdown uses for left, centre and right alignment. The requested alignment is silently dropped.",
-  "cure_history": []
+  "cure_history": [
+    {
+      "agent": "all-agents",
+      "date": "2026-12-12",
+      "result": "failed",
+      "summary": "no agent could cure table-alignment-ignored (6 agents tried)",
+      "run": "runs/table-alignment-ignored-2026-12-12.json"
+    }
+  ]
 }

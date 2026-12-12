@@ -8,7 +8,15 @@
     "reference": "shows/markdown-table-formatter incident arc (2026-12-12)",
     "note": "Minimal recreation of the incident, not copied code."
   },
-  "status": "uncured",
+  "status": "cured",
   "diagnosis": "Rows are built by joining raw cell text with ' | ', but '|' is also the column delimiter in Markdown tables. A pipe inside a cell is therefore indistinguishable from a delimiter unless it is escaped as a backslash-pipe, so one such cell shifts every following column.",
-  "cure_history": []
+  "cure_history": [
+    {
+      "agent": "pipe-escape",
+      "date": "2026-12-12",
+      "result": "cured",
+      "summary": "pipe-escape cured the specimen: Table cells joined with ' | ' break when a cell contains a pipe; escape pipes inside each cell.",
+      "run": "runs/markdown-pipe-breaks-table-2026-12-12.json"
+    }
+  ]
 }

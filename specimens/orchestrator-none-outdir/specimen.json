@@ -10,5 +10,13 @@
   },
   "status": "uncured",
   "diagnosis": "The run function declares out_dir=None as its default (the value it receives when the --out flag is omitted) but never substitutes a real default directory, feeding None directly to Path(). The documented default path is therefore the one input guaranteed to crash, while every explicit path works.",
-  "cure_history": []
+  "cure_history": [
+    {
+      "agent": "all-agents",
+      "date": "2026-12-12",
+      "result": "failed",
+      "summary": "no agent could cure orchestrator-none-outdir (6 agents tried)",
+      "run": "runs/orchestrator-none-outdir-2026-12-12.json"
+    }
+  ]
 }

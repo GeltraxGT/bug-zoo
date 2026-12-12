@@ -1,0 +1,21 @@
+{
+  "specimen_id": "duplicate-short-code",
+  "date": "2026-12-12",
+  "result": "cured",
+  "agent": "identity-hash",
+  "strategy": "Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+  "summary": "identity-hash cured the specimen: Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+  "diff": "--- module.py\n+++ module.py (patched)\n@@ -1,3 +1,4 @@\n+import hashlib\n # Minimal recreation: short code derived from URL length, so\n # same-length URLs collide and overwrite each other.\n \n@@ -7,7 +8,7 @@\n         self._urls = {}\n \n     def shorten(self, url):\n-        code = str(len(url) % 100000).zfill(5)\n+        code = hashlib.sha256(str(url).encode()).hexdigest()[:8]\n         self._urls[code] = url\n         return code\n \n",
+  "output": "test_code_is_deterministic (test_specimen.TestDuplicateShortCode.test_code_is_deterministic) ... ok\ntest_resolve_round_trip (test_specimen.TestDuplicateShortCode.test_resolve_round_trip) ... ok\ntest_same_length_different_urls_get_different_codes (test_specimen.TestDuplicateShortCode.test_same_length_different_urls_get_different_codes) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+  "attempts": [
+    {
+      "agent": "identity-hash",
+      "strategy": "Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+      "patched": true,
+      "cured": true,
+      "summary": "identity-hash cured the specimen: Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+      "diff": "--- module.py\n+++ module.py (patched)\n@@ -1,3 +1,4 @@\n+import hashlib\n # Minimal recreation: short code derived from URL length, so\n # same-length URLs collide and overwrite each other.\n \n@@ -7,7 +8,7 @@\n         self._urls = {}\n \n     def shorten(self, url):\n-        code = str(len(url) % 100000).zfill(5)\n+        code = hashlib.sha256(str(url).encode()).hexdigest()[:8]\n         self._urls[code] = url\n         return code\n \n",
+      "output": "test_code_is_deterministic (test_specimen.TestDuplicateShortCode.test_code_is_deterministic) ... ok\ntest_resolve_round_trip (test_specimen.TestDuplicateShortCode.test_resolve_round_trip) ... ok\ntest_same_length_different_urls_get_different_codes (test_specimen.TestDuplicateShortCode.test_same_length_different_urls_get_different_codes) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+    }
+  ]
+}
