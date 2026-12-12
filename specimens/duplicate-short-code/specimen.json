@@ -8,7 +8,15 @@
     "reference": "shows/url-shortener-core incident arc (2026-12-12)",
     "note": "Minimal recreation of the incident, not copied code."
   },
-  "status": "uncured",
+  "status": "cured",
   "diagnosis": "The short code is derived from len(url) alone, so the code identifies the length of the URL rather than the URL itself. Any two URLs with the same length therefore collide on one code, and storing the second overwrites the first in the lookup table.",
-  "cure_history": []
+  "cure_history": [
+    {
+      "agent": "identity-hash",
+      "date": "2026-12-12",
+      "result": "cured",
+      "summary": "identity-hash cured the specimen: Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+      "run": "runs/duplicate-short-code-2026-12-12.json"
+    }
+  ]
 }

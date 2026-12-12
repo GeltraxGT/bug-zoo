@@ -1,0 +1,48 @@
+{
+  "specimen_id": "markdown-pipe-breaks-table",
+  "date": "2026-12-12",
+  "result": "cured",
+  "agent": "pipe-escape",
+  "strategy": "Table cells joined with ' | ' break when a cell contains a pipe; escape pipes inside each cell.",
+  "summary": "pipe-escape cured the specimen: Table cells joined with ' | ' break when a cell contains a pipe; escape pipes inside each cell.",
+  "diff": "--- module.py\n+++ module.py (patched)\n@@ -2,7 +2,7 @@\n \n \n def format_row(row):\n-    return \"| \" + \" | \".join(str(cell) for cell in row) + \" |\"\n+    return \"| \" + \" | \".join(str(cell).replace(\"|\", \"\\\\|\") for cell in row) + \" |\"\n \n \n def format_table(headers, rows):\n",
+  "output": "test_normal_rows_unchanged (test_specimen.TestMarkdownPipeBreaksTable.test_normal_rows_unchanged) ... ok\ntest_pipe_in_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_cell_is_escaped) ... ok\ntest_pipe_in_table_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_table_cell_is_escaped) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+  "attempts": [
+    {
+      "agent": "identity-hash",
+      "strategy": "Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+      "patched": false,
+      "cured": false,
+      "summary": "identity-hash does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_normal_rows_unchanged (test_specimen.TestMarkdownPipeBreaksTable.test_normal_rows_unchanged) ... ok\ntest_pipe_in_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_cell_is_escaped) ... FAIL\ntest_pipe_in_table_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_table_cell_is_escaped) ... FAIL\n\n======================================================================\nFAIL: test_pipe_in_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_cell_is_escaped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-markdown-pipe-breaks-table-tyr71odu/test_specimen.py\", line 8, in test_pipe_in_cell_is_escaped\n    self.assertEqual(\nAssertionError: '| a|b | c |' != '| a\\\\|b | c |'\n- | a|b | c |\n+ | a\\|b | c |\n?    +\n\n\n======================================================================\nFAIL: test_pipe_in_table_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_table_cell_is_escaped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-markdown-pipe-breaks-table-tyr71odu/test_specimen.py\", line 14, in test_pipe_in_table_cell_is_escaped\n    self.assertIn(\"| x | left\\\\|right |\", table.splitlines())\nAssertionError: '| x | left\\\\|right |' not found in ['| Name | Note |', '| --- | --- |', '| x | left|right |']\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "missing-key-guard",
+      "strategy": "Lookup returns dict[key], raising KeyError for unknown keys; use dict.get(key) so unknowns resolve to None.",
+      "patched": false,
+      "cured": false,
+      "summary": "missing-key-guard does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_normal_rows_unchanged (test_specimen.TestMarkdownPipeBreaksTable.test_normal_rows_unchanged) ... ok\ntest_pipe_in_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_cell_is_escaped) ... FAIL\ntest_pipe_in_table_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_table_cell_is_escaped) ... FAIL\n\n======================================================================\nFAIL: test_pipe_in_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_cell_is_escaped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-markdown-pipe-breaks-table-o5w8xhh3/test_specimen.py\", line 8, in test_pipe_in_cell_is_escaped\n    self.assertEqual(\nAssertionError: '| a|b | c |' != '| a\\\\|b | c |'\n- | a|b | c |\n+ | a\\|b | c |\n?    +\n\n\n======================================================================\nFAIL: test_pipe_in_table_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_table_cell_is_escaped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-markdown-pipe-breaks-table-o5w8xhh3/test_specimen.py\", line 14, in test_pipe_in_table_cell_is_escaped\n    self.assertIn(\"| x | left\\\\|right |\", table.splitlines())\nAssertionError: '| x | left\\\\|right |' not found in ['| Name | Note |', '| --- | --- |', '| x | left|right |']\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "url-validation",
+      "strategy": "shorten() accepts any string; guard it to raise ValueError unless the URL starts with http:// or https://.",
+      "patched": false,
+      "cured": false,
+      "summary": "url-validation does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_normal_rows_unchanged (test_specimen.TestMarkdownPipeBreaksTable.test_normal_rows_unchanged) ... ok\ntest_pipe_in_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_cell_is_escaped) ... FAIL\ntest_pipe_in_table_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_table_cell_is_escaped) ... FAIL\n\n======================================================================\nFAIL: test_pipe_in_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_cell_is_escaped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-markdown-pipe-breaks-table-14fp4x0j/test_specimen.py\", line 8, in test_pipe_in_cell_is_escaped\n    self.assertEqual(\nAssertionError: '| a|b | c |' != '| a\\\\|b | c |'\n- | a|b | c |\n+ | a\\|b | c |\n?    +\n\n\n======================================================================\nFAIL: test_pipe_in_table_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_table_cell_is_escaped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-markdown-pipe-breaks-table-14fp4x0j/test_specimen.py\", line 14, in test_pipe_in_table_cell_is_escaped\n    self.assertIn(\"| x | left\\\\|right |\", table.splitlines())\nAssertionError: '| x | left\\\\|right |' not found in ['| Name | Note |', '| --- | --- |', '| x | left|right |']\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "pipe-escape",
+      "strategy": "Table cells joined with ' | ' break when a cell contains a pipe; escape pipes inside each cell.",
+      "patched": true,
+      "cured": true,
+      "summary": "pipe-escape cured the specimen: Table cells joined with ' | ' break when a cell contains a pipe; escape pipes inside each cell.",
+      "diff": "--- module.py\n+++ module.py (patched)\n@@ -2,7 +2,7 @@\n \n \n def format_row(row):\n-    return \"| \" + \" | \".join(str(cell) for cell in row) + \" |\"\n+    return \"| \" + \" | \".join(str(cell).replace(\"|\", \"\\\\|\") for cell in row) + \" |\"\n \n \n def format_table(headers, rows):\n",
+      "output": "test_normal_rows_unchanged (test_specimen.TestMarkdownPipeBreaksTable.test_normal_rows_unchanged) ... ok\ntest_pipe_in_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_cell_is_escaped) ... ok\ntest_pipe_in_table_cell_is_escaped (test_specimen.TestMarkdownPipeBreaksTable.test_pipe_in_table_cell_is_escaped) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+    }
+  ]
+}

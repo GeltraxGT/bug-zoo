@@ -1,0 +1,30 @@
+{
+  "specimen_id": "resolve-keyerror",
+  "date": "2026-12-12",
+  "result": "cured",
+  "agent": "missing-key-guard",
+  "strategy": "Lookup returns dict[key], raising KeyError for unknown keys; use dict.get(key) so unknowns resolve to None.",
+  "summary": "missing-key-guard cured the specimen: Lookup returns dict[key], raising KeyError for unknown keys; use dict.get(key) so unknowns resolve to None.",
+  "diff": "--- module.py\n+++ module.py (patched)\n@@ -16,4 +16,4 @@\n         return code\n \n     def resolve(self, code):\n-        return self._urls[code]\n+        return self._urls.get(code)\n",
+  "output": "test_known_code_still_resolves (test_specimen.TestResolveKeyError.test_known_code_still_resolves) ... ok\ntest_unknown_code_resolves_to_none (test_specimen.TestResolveKeyError.test_unknown_code_resolves_to_none) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+  "attempts": [
+    {
+      "agent": "identity-hash",
+      "strategy": "Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+      "patched": false,
+      "cured": false,
+      "summary": "identity-hash does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_known_code_still_resolves (test_specimen.TestResolveKeyError.test_known_code_still_resolves) ... ok\ntest_unknown_code_resolves_to_none (test_specimen.TestResolveKeyError.test_unknown_code_resolves_to_none) ... ERROR\n\n======================================================================\nERROR: test_unknown_code_resolves_to_none (test_specimen.TestResolveKeyError.test_unknown_code_resolves_to_none)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-resolve-keyerror-2g_uqunw/test_specimen.py\", line 8, in test_unknown_code_resolves_to_none\n    self.assertIsNone(UrlShortener().resolve(\"no-such-code\"))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/bug-zoo-resolve-keyerror-2g_uqunw/module.py\", line 19, in resolve\n    return self._urls[code]\n           ~~~~~~~~~~^^^^^^\nKeyError: 'no-such-code'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)"
+    },
+    {
+      "agent": "missing-key-guard",
+      "strategy": "Lookup returns dict[key], raising KeyError for unknown keys; use dict.get(key) so unknowns resolve to None.",
+      "patched": true,
+      "cured": true,
+      "summary": "missing-key-guard cured the specimen: Lookup returns dict[key], raising KeyError for unknown keys; use dict.get(key) so unknowns resolve to None.",
+      "diff": "--- module.py\n+++ module.py (patched)\n@@ -16,4 +16,4 @@\n         return code\n \n     def resolve(self, code):\n-        return self._urls[code]\n+        return self._urls.get(code)\n",
+      "output": "test_known_code_still_resolves (test_specimen.TestResolveKeyError.test_known_code_still_resolves) ... ok\ntest_unknown_code_resolves_to_none (test_specimen.TestResolveKeyError.test_unknown_code_resolves_to_none) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK"
+    }
+  ]
+}

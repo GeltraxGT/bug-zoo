@@ -8,7 +8,15 @@
     "reference": "shows/mini-text-chunker incident arc (2026-12-12)",
     "note": "Minimal recreation of the incident, not copied code."
   },
-  "status": "uncured",
+  "status": "cured",
   "diagnosis": "The signature promises overlapping chunks, but the loop steps by the full chunk size (range(0, len(text), size)) and never subtracts the overlap. The parameter is silently dead, so callers relying on shared context between chunks get none and no error tells them.",
-  "cure_history": []
+  "cure_history": [
+    {
+      "agent": "overlap-honour",
+      "date": "2026-12-12",
+      "result": "cured",
+      "summary": "overlap-honour cured the specimen: Chunker accepts an overlap parameter but steps by the full chunk size; step by max(1, size - overlap).",
+      "run": "runs/chunker-overlap-ignored-2026-12-12.json"
+    }
+  ]
 }

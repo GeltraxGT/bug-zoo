@@ -8,7 +8,15 @@
     "reference": "shows/mini-text-chunker incident arc (2026-12-12)",
     "note": "Minimal recreation of the incident, not copied code."
   },
-  "status": "uncured",
+  "status": "cured",
   "diagnosis": "The chunker treats the text as a bare character stream and slices text[i:i+size] blindly, with no notion of word boundaries. Whenever a word straddles a multiple of size it is split across two chunks, corrupting both pieces for any downstream consumer.",
-  "cure_history": []
+  "cure_history": [
+    {
+      "agent": "word-boundary-chunk",
+      "date": "2026-12-12",
+      "result": "cured",
+      "summary": "word-boundary-chunk cured the specimen: Chunker slices text[i:i+size], splitting words; pack whole words into chunks of at most size characters.",
+      "run": "runs/chunker-mid-word-2026-12-12.json"
+    }
+  ]
 }

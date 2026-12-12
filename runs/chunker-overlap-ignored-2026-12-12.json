@@ -1,0 +1,57 @@
+{
+  "specimen_id": "chunker-overlap-ignored",
+  "date": "2026-12-12",
+  "result": "cured",
+  "agent": "overlap-honour",
+  "strategy": "Chunker accepts an overlap parameter but steps by the full chunk size; step by max(1, size - overlap).",
+  "summary": "overlap-honour cured the specimen: Chunker accepts an overlap parameter but steps by the full chunk size; step by max(1, size - overlap).",
+  "diff": "--- module.py\n+++ module.py (patched)\n@@ -2,4 +2,4 @@\n \n \n def chunk_text(text, size, overlap=0):\n-    return [text[i : i + size] for i in range(0, len(text), size)]\n+    return [text[i : i + size] for i in range(0, len(text), max(1, size - overlap))]\n",
+  "output": "test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap) ... ok\ntest_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured) ... ok\ntest_zero_overlap_unchanged (test_specimen.TestChunkerOverlapIgnored.test_zero_overlap_unchanged) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+  "attempts": [
+    {
+      "agent": "identity-hash",
+      "strategy": "Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+      "patched": false,
+      "cured": false,
+      "summary": "identity-hash does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap) ... FAIL\ntest_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured) ... FAIL\ntest_zero_overlap_unchanged (test_specimen.TestChunkerOverlapIgnored.test_zero_overlap_unchanged) ... ok\n\n======================================================================\nFAIL: test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-chunker-overlap-ignored-5hhot5l0/test_specimen.py\", line 14, in test_larger_overlap\n    self.assertEqual(\nAssertionError: Lists differ: ['abcde', 'fghij'] != ['abcde', 'defgh', 'ghij', 'j']\n\nFirst differing element 1:\n'fghij'\n'defgh'\n\nSecond list contains 2 additional elements.\nFirst extra element 2:\n'ghij'\n\n- ['abcde', 'fghij']\n+ ['abcde', 'defgh', 'ghij', 'j']\n\n======================================================================\nFAIL: test_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-chunker-overlap-ignored-5hhot5l0/test_specimen.py\", line 8, in test_overlap_is_honoured\n    self.assertEqual(\nAssertionError: Lists differ: ['abcd', 'efgh', 'ij'] != ['abcd', 'defg', 'ghij', 'j']\n\nFirst differing element 1:\n'efgh'\n'defg'\n\nSecond list contains 1 additional elements.\nFirst extra element 3:\n'j'\n\n- ['abcd', 'efgh', 'ij']\n?              -\n\n+ ['abcd', 'defg', 'ghij', 'j']\n?           +       ++   +++++\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "missing-key-guard",
+      "strategy": "Lookup returns dict[key], raising KeyError for unknown keys; use dict.get(key) so unknowns resolve to None.",
+      "patched": false,
+      "cured": false,
+      "summary": "missing-key-guard does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap) ... FAIL\ntest_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured) ... FAIL\ntest_zero_overlap_unchanged (test_specimen.TestChunkerOverlapIgnored.test_zero_overlap_unchanged) ... ok\n\n======================================================================\nFAIL: test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-chunker-overlap-ignored-30u845ye/test_specimen.py\", line 14, in test_larger_overlap\n    self.assertEqual(\nAssertionError: Lists differ: ['abcde', 'fghij'] != ['abcde', 'defgh', 'ghij', 'j']\n\nFirst differing element 1:\n'fghij'\n'defgh'\n\nSecond list contains 2 additional elements.\nFirst extra element 2:\n'ghij'\n\n- ['abcde', 'fghij']\n+ ['abcde', 'defgh', 'ghij', 'j']\n\n======================================================================\nFAIL: test_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-chunker-overlap-ignored-30u845ye/test_specimen.py\", line 8, in test_overlap_is_honoured\n    self.assertEqual(\nAssertionError: Lists differ: ['abcd', 'efgh', 'ij'] != ['abcd', 'defg', 'ghij', 'j']\n\nFirst differing element 1:\n'efgh'\n'defg'\n\nSecond list contains 1 additional elements.\nFirst extra element 3:\n'j'\n\n- ['abcd', 'efgh', 'ij']\n?              -\n\n+ ['abcd', 'defg', 'ghij', 'j']\n?           +       ++   +++++\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "url-validation",
+      "strategy": "shorten() accepts any string; guard it to raise ValueError unless the URL starts with http:// or https://.",
+      "patched": false,
+      "cured": false,
+      "summary": "url-validation does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap) ... FAIL\ntest_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured) ... FAIL\ntest_zero_overlap_unchanged (test_specimen.TestChunkerOverlapIgnored.test_zero_overlap_unchanged) ... ok\n\n======================================================================\nFAIL: test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-chunker-overlap-ignored-7qxxmbkh/test_specimen.py\", line 14, in test_larger_overlap\n    self.assertEqual(\nAssertionError: Lists differ: ['abcde', 'fghij'] != ['abcde', 'defgh', 'ghij', 'j']\n\nFirst differing element 1:\n'fghij'\n'defgh'\n\nSecond list contains 2 additional elements.\nFirst extra element 2:\n'ghij'\n\n- ['abcde', 'fghij']\n+ ['abcde', 'defgh', 'ghij', 'j']\n\n======================================================================\nFAIL: test_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-chunker-overlap-ignored-7qxxmbkh/test_specimen.py\", line 8, in test_overlap_is_honoured\n    self.assertEqual(\nAssertionError: Lists differ: ['abcd', 'efgh', 'ij'] != ['abcd', 'defg', 'ghij', 'j']\n\nFirst differing element 1:\n'efgh'\n'defg'\n\nSecond list contains 1 additional elements.\nFirst extra element 3:\n'j'\n\n- ['abcd', 'efgh', 'ij']\n?              -\n\n+ ['abcd', 'defg', 'ghij', 'j']\n?           +       ++   +++++\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "pipe-escape",
+      "strategy": "Table cells joined with ' | ' break when a cell contains a pipe; escape pipes inside each cell.",
+      "patched": false,
+      "cured": false,
+      "summary": "pipe-escape does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap) ... FAIL\ntest_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured) ... FAIL\ntest_zero_overlap_unchanged (test_specimen.TestChunkerOverlapIgnored.test_zero_overlap_unchanged) ... ok\n\n======================================================================\nFAIL: test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-chunker-overlap-ignored-ys6qojqj/test_specimen.py\", line 14, in test_larger_overlap\n    self.assertEqual(\nAssertionError: Lists differ: ['abcde', 'fghij'] != ['abcde', 'defgh', 'ghij', 'j']\n\nFirst differing element 1:\n'fghij'\n'defgh'\n\nSecond list contains 2 additional elements.\nFirst extra element 2:\n'ghij'\n\n- ['abcde', 'fghij']\n+ ['abcde', 'defgh', 'ghij', 'j']\n\n======================================================================\nFAIL: test_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-chunker-overlap-ignored-ys6qojqj/test_specimen.py\", line 8, in test_overlap_is_honoured\n    self.assertEqual(\nAssertionError: Lists differ: ['abcd', 'efgh', 'ij'] != ['abcd', 'defg', 'ghij', 'j']\n\nFirst differing element 1:\n'efgh'\n'defg'\n\nSecond list contains 1 additional elements.\nFirst extra element 3:\n'j'\n\n- ['abcd', 'efgh', 'ij']\n?              -\n\n+ ['abcd', 'defg', 'ghij', 'j']\n?           +       ++   +++++\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "overlap-honour",
+      "strategy": "Chunker accepts an overlap parameter but steps by the full chunk size; step by max(1, size - overlap).",
+      "patched": true,
+      "cured": true,
+      "summary": "overlap-honour cured the specimen: Chunker accepts an overlap parameter but steps by the full chunk size; step by max(1, size - overlap).",
+      "diff": "--- module.py\n+++ module.py (patched)\n@@ -2,4 +2,4 @@\n \n \n def chunk_text(text, size, overlap=0):\n-    return [text[i : i + size] for i in range(0, len(text), size)]\n+    return [text[i : i + size] for i in range(0, len(text), max(1, size - overlap))]\n",
+      "output": "test_larger_overlap (test_specimen.TestChunkerOverlapIgnored.test_larger_overlap) ... ok\ntest_overlap_is_honoured (test_specimen.TestChunkerOverlapIgnored.test_overlap_is_honoured) ... ok\ntest_zero_overlap_unchanged (test_specimen.TestChunkerOverlapIgnored.test_zero_overlap_unchanged) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+    }
+  ]
+}

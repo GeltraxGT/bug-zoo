@@ -1,0 +1,66 @@
+{
+  "specimen_id": "orchestrator-none-outdir",
+  "date": "2026-12-12",
+  "result": "failed",
+  "agent": null,
+  "strategy": null,
+  "summary": "no agent could cure orchestrator-none-outdir (6 agents tried)",
+  "diff": "",
+  "output": "",
+  "attempts": [
+    {
+      "agent": "identity-hash",
+      "strategy": "Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+      "patched": false,
+      "cured": false,
+      "summary": "identity-hash does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_explicit_out_dir_works (test_specimen.TestOrchestratorNoneOutdir.test_explicit_out_dir_works) ... ok\ntest_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default) ... ERROR\n\n======================================================================\nERROR: test_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-2g2p1_9a/test_specimen.py\", line 15, in test_none_out_dir_uses_a_default\n    report = run_show(\"demo\", out_dir=None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-2g2p1_9a/module.py\", line 8, in run_show\n    out_path = Path(out_dir)\n               ^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1164, in __init__\n    super().__init__(*args)\n  File \"/usr/lib/python3.12/pathlib.py\", line 373, in __init__\n    raise TypeError(\nTypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nFAILED (errors=1)"
+    },
+    {
+      "agent": "missing-key-guard",
+      "strategy": "Lookup returns dict[key], raising KeyError for unknown keys; use dict.get(key) so unknowns resolve to None.",
+      "patched": false,
+      "cured": false,
+      "summary": "missing-key-guard does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_explicit_out_dir_works (test_specimen.TestOrchestratorNoneOutdir.test_explicit_out_dir_works) ... ok\ntest_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default) ... ERROR\n\n======================================================================\nERROR: test_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-4r2msu3n/test_specimen.py\", line 15, in test_none_out_dir_uses_a_default\n    report = run_show(\"demo\", out_dir=None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-4r2msu3n/module.py\", line 8, in run_show\n    out_path = Path(out_dir)\n               ^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1164, in __init__\n    super().__init__(*args)\n  File \"/usr/lib/python3.12/pathlib.py\", line 373, in __init__\n    raise TypeError(\nTypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (errors=1)"
+    },
+    {
+      "agent": "url-validation",
+      "strategy": "shorten() accepts any string; guard it to raise ValueError unless the URL starts with http:// or https://.",
+      "patched": false,
+      "cured": false,
+      "summary": "url-validation does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_explicit_out_dir_works (test_specimen.TestOrchestratorNoneOutdir.test_explicit_out_dir_works) ... ok\ntest_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default) ... ERROR\n\n======================================================================\nERROR: test_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-g47r8bco/test_specimen.py\", line 15, in test_none_out_dir_uses_a_default\n    report = run_show(\"demo\", out_dir=None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-g47r8bco/module.py\", line 8, in run_show\n    out_path = Path(out_dir)\n               ^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1164, in __init__\n    super().__init__(*args)\n  File \"/usr/lib/python3.12/pathlib.py\", line 373, in __init__\n    raise TypeError(\nTypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (errors=1)"
+    },
+    {
+      "agent": "pipe-escape",
+      "strategy": "Table cells joined with ' | ' break when a cell contains a pipe; escape pipes inside each cell.",
+      "patched": false,
+      "cured": false,
+      "summary": "pipe-escape does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_explicit_out_dir_works (test_specimen.TestOrchestratorNoneOutdir.test_explicit_out_dir_works) ... ok\ntest_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default) ... ERROR\n\n======================================================================\nERROR: test_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-j_lnribr/test_specimen.py\", line 15, in test_none_out_dir_uses_a_default\n    report = run_show(\"demo\", out_dir=None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-j_lnribr/module.py\", line 8, in run_show\n    out_path = Path(out_dir)\n               ^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1164, in __init__\n    super().__init__(*args)\n  File \"/usr/lib/python3.12/pathlib.py\", line 373, in __init__\n    raise TypeError(\nTypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (errors=1)"
+    },
+    {
+      "agent": "overlap-honour",
+      "strategy": "Chunker accepts an overlap parameter but steps by the full chunk size; step by max(1, size - overlap).",
+      "patched": false,
+      "cured": false,
+      "summary": "overlap-honour does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_explicit_out_dir_works (test_specimen.TestOrchestratorNoneOutdir.test_explicit_out_dir_works) ... ok\ntest_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default) ... ERROR\n\n======================================================================\nERROR: test_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-1hgd2k6w/test_specimen.py\", line 15, in test_none_out_dir_uses_a_default\n    report = run_show(\"demo\", out_dir=None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-1hgd2k6w/module.py\", line 8, in run_show\n    out_path = Path(out_dir)\n               ^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1164, in __init__\n    super().__init__(*args)\n  File \"/usr/lib/python3.12/pathlib.py\", line 373, in __init__\n    raise TypeError(\nTypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (errors=1)"
+    },
+    {
+      "agent": "word-boundary-chunk",
+      "strategy": "Chunker slices text[i:i+size], splitting words; pack whole words into chunks of at most size characters.",
+      "patched": false,
+      "cured": false,
+      "summary": "word-boundary-chunk does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_explicit_out_dir_works (test_specimen.TestOrchestratorNoneOutdir.test_explicit_out_dir_works) ... ok\ntest_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default) ... ERROR\n\n======================================================================\nERROR: test_none_out_dir_uses_a_default (test_specimen.TestOrchestratorNoneOutdir.test_none_out_dir_uses_a_default)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-raam32rm/test_specimen.py\", line 15, in test_none_out_dir_uses_a_default\n    report = run_show(\"demo\", out_dir=None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/bug-zoo-orchestrator-none-outdir-raam32rm/module.py\", line 8, in run_show\n    out_path = Path(out_dir)\n               ^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1164, in __init__\n    super().__init__(*args)\n  File \"/usr/lib/python3.12/pathlib.py\", line 373, in __init__\n    raise TypeError(\nTypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nFAILED (errors=1)"
+    }
+  ]
+}

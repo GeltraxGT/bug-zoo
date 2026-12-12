@@ -1,0 +1,66 @@
+{
+  "specimen_id": "table-alignment-ignored",
+  "date": "2026-12-12",
+  "result": "failed",
+  "agent": null,
+  "strategy": null,
+  "summary": "no agent could cure table-alignment-ignored (6 agents tried)",
+  "diff": "",
+  "output": "",
+  "attempts": [
+    {
+      "agent": "identity-hash",
+      "strategy": "Code derived from len(...) collides for same-length inputs; derive it from a SHA-256 hash of the value itself.",
+      "patched": false,
+      "cured": false,
+      "summary": "identity-hash does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left) ... FAIL\ntest_header_and_rows_preserved (test_specimen.TestTableAlignmentIgnored.test_header_and_rows_preserved) ... ok\ntest_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers) ... FAIL\n\n======================================================================\nFAIL: test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-2kbqrvar/test_specimen.py\", line 19, in test_default_alignment_is_left\n    self.assertEqual(table.splitlines()[1], \"| :--- | :--- |\")\nAssertionError: '| --- | --- |' != '| :--- | :--- |'\n- | --- | --- |\n+ | :--- | :--- |\n?   +      +\n\n\n======================================================================\nFAIL: test_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-2kbqrvar/test_specimen.py\", line 13, in test_left_center_right_markers\n    self.assertEqual(\nAssertionError: '| ---- | ----- | ---- |' != '| :--- | :---: | ---: |'\n- | ---- | ----- | ---- |\n?      -      ^^      ^\n+ | :--- | :---: | ---: |\n?   +      +   ^      ^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.002s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "missing-key-guard",
+      "strategy": "Lookup returns dict[key], raising KeyError for unknown keys; use dict.get(key) so unknowns resolve to None.",
+      "patched": false,
+      "cured": false,
+      "summary": "missing-key-guard does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left) ... FAIL\ntest_header_and_rows_preserved (test_specimen.TestTableAlignmentIgnored.test_header_and_rows_preserved) ... ok\ntest_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers) ... FAIL\n\n======================================================================\nFAIL: test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-bajhcsl6/test_specimen.py\", line 19, in test_default_alignment_is_left\n    self.assertEqual(table.splitlines()[1], \"| :--- | :--- |\")\nAssertionError: '| --- | --- |' != '| :--- | :--- |'\n- | --- | --- |\n+ | :--- | :--- |\n?   +      +\n\n\n======================================================================\nFAIL: test_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-bajhcsl6/test_specimen.py\", line 13, in test_left_center_right_markers\n    self.assertEqual(\nAssertionError: '| ---- | ----- | ---- |' != '| :--- | :---: | ---: |'\n- | ---- | ----- | ---- |\n?      -      ^^      ^\n+ | :--- | :---: | ---: |\n?   +      +   ^      ^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "url-validation",
+      "strategy": "shorten() accepts any string; guard it to raise ValueError unless the URL starts with http:// or https://.",
+      "patched": false,
+      "cured": false,
+      "summary": "url-validation does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left) ... FAIL\ntest_header_and_rows_preserved (test_specimen.TestTableAlignmentIgnored.test_header_and_rows_preserved) ... ok\ntest_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers) ... FAIL\n\n======================================================================\nFAIL: test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-zi26z1sa/test_specimen.py\", line 19, in test_default_alignment_is_left\n    self.assertEqual(table.splitlines()[1], \"| :--- | :--- |\")\nAssertionError: '| --- | --- |' != '| :--- | :--- |'\n- | --- | --- |\n+ | :--- | :--- |\n?   +      +\n\n\n======================================================================\nFAIL: test_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-zi26z1sa/test_specimen.py\", line 13, in test_left_center_right_markers\n    self.assertEqual(\nAssertionError: '| ---- | ----- | ---- |' != '| :--- | :---: | ---: |'\n- | ---- | ----- | ---- |\n?      -      ^^      ^\n+ | :--- | :---: | ---: |\n?   +      +   ^      ^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "pipe-escape",
+      "strategy": "Table cells joined with ' | ' break when a cell contains a pipe; escape pipes inside each cell.",
+      "patched": false,
+      "cured": false,
+      "summary": "pipe-escape does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left) ... FAIL\ntest_header_and_rows_preserved (test_specimen.TestTableAlignmentIgnored.test_header_and_rows_preserved) ... ok\ntest_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers) ... FAIL\n\n======================================================================\nFAIL: test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-2im_j612/test_specimen.py\", line 19, in test_default_alignment_is_left\n    self.assertEqual(table.splitlines()[1], \"| :--- | :--- |\")\nAssertionError: '| --- | --- |' != '| :--- | :--- |'\n- | --- | --- |\n+ | :--- | :--- |\n?   +      +\n\n\n======================================================================\nFAIL: test_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-2im_j612/test_specimen.py\", line 13, in test_left_center_right_markers\n    self.assertEqual(\nAssertionError: '| ---- | ----- | ---- |' != '| :--- | :---: | ---: |'\n- | ---- | ----- | ---- |\n?      -      ^^      ^\n+ | :--- | :---: | ---: |\n?   +      +   ^      ^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "overlap-honour",
+      "strategy": "Chunker accepts an overlap parameter but steps by the full chunk size; step by max(1, size - overlap).",
+      "patched": false,
+      "cured": false,
+      "summary": "overlap-honour does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left) ... FAIL\ntest_header_and_rows_preserved (test_specimen.TestTableAlignmentIgnored.test_header_and_rows_preserved) ... ok\ntest_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers) ... FAIL\n\n======================================================================\nFAIL: test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-4fl_0180/test_specimen.py\", line 19, in test_default_alignment_is_left\n    self.assertEqual(table.splitlines()[1], \"| :--- | :--- |\")\nAssertionError: '| --- | --- |' != '| :--- | :--- |'\n- | --- | --- |\n+ | :--- | :--- |\n?   +      +\n\n\n======================================================================\nFAIL: test_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-4fl_0180/test_specimen.py\", line 13, in test_left_center_right_markers\n    self.assertEqual(\nAssertionError: '| ---- | ----- | ---- |' != '| :--- | :---: | ---: |'\n- | ---- | ----- | ---- |\n?      -      ^^      ^\n+ | :--- | :---: | ---: |\n?   +      +   ^      ^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    },
+    {
+      "agent": "word-boundary-chunk",
+      "strategy": "Chunker slices text[i:i+size], splitting words; pack whole words into chunks of at most size characters.",
+      "patched": false,
+      "cured": false,
+      "summary": "word-boundary-chunk does not recognise this failure; gave up",
+      "diff": "",
+      "output": "test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left) ... FAIL\ntest_header_and_rows_preserved (test_specimen.TestTableAlignmentIgnored.test_header_and_rows_preserved) ... ok\ntest_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers) ... FAIL\n\n======================================================================\nFAIL: test_default_alignment_is_left (test_specimen.TestTableAlignmentIgnored.test_default_alignment_is_left)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-q4jd37bp/test_specimen.py\", line 19, in test_default_alignment_is_left\n    self.assertEqual(table.splitlines()[1], \"| :--- | :--- |\")\nAssertionError: '| --- | --- |' != '| :--- | :--- |'\n- | --- | --- |\n+ | :--- | :--- |\n?   +      +\n\n\n======================================================================\nFAIL: test_left_center_right_markers (test_specimen.TestTableAlignmentIgnored.test_left_center_right_markers)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/bug-zoo-table-alignment-ignored-q4jd37bp/test_specimen.py\", line 13, in test_left_center_right_markers\n    self.assertEqual(\nAssertionError: '| ---- | ----- | ---- |' != '| :--- | :---: | ---: |'\n- | ---- | ----- | ---- |\n?      -      ^^      ^\n+ | :--- | :---: | ---: |\n?   +      +   ^      ^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)"
+    }
+  ]
+}
